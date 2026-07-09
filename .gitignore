@@ -13,3 +13,5 @@ venv/
 .ruff_cache/
 htmlcov/
 .coverage
+
+.ruff_cache
