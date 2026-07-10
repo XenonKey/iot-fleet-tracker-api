@@ -2,6 +2,7 @@
 Run with the API already up (see README), then:
     python simulator/simulate_vehicles.py
 """
+
 import asyncio
 import os
 import random
@@ -12,8 +13,8 @@ import httpx
 # Override with, e.g., API_URL=http://localhost:8001/api/v1/telemetry
 API_URL = os.environ.get("API_URL", "http://localhost:8000/api/v1/telemetry")
 NUM_VEHICLES = 10
-NUM_ROUNDS = 5             # telemetry packets sent per vehicle
-DELAY_BETWEEN_ROUNDS = 2   # seconds, mimics a real GPS reporting interval
+NUM_ROUNDS = 5  # telemetry packets sent per vehicle
+DELAY_BETWEEN_ROUNDS = 2  # seconds, mimics a real GPS reporting interval
 
 # Simulated coordinates are randomized around this base point (Tbilisi, GE).
 BASE_LAT, BASE_LON = 41.7151, 44.8271
