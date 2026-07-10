@@ -52,9 +52,8 @@ async def test_report_unknown_car_returns_404(client):
 
 
 async def test_report_detects_planted_fuel_theft(client):
-
     await client.post("/api/v1/telemetry", json=packet(minutes_offset=0, fuel_level=80.0))
-    await client.post("/api/v1/telemetry", json=packet(minutes_offset=5, fuel_level=62.0))  # theft-like cliff 5 minutes later
+    await client.post("/api/v1/telemetry", json=packet(minutes_offset=5, fuel_level=62.0))  # theft-like cliff 5 minutes
 
     response = await client.get(
         "/api/v1/report/car-001",

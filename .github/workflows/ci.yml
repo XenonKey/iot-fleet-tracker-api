@@ -26,19 +26,19 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
-          cache: pip
+          enable-cache: true
 
       - name: Install dependencies
-        run: pip install -r requirements-dev.txt
+        run: uv sync --frozen
 
       - name: Lint with ruff
-        run: ruff check .
+        run: uv run ruff check .
 
       - name: Run tests
-        run: pytest -v
+        run: uv run pytest -v
         env:
           TEST_DATABASE_URL: postgresql+asyncpg://iot_user:iot_password@localhost:5432/iot_fleet_test
