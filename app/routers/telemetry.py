@@ -5,8 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import analytics, crud
 from app.database import get_db
-from app.schemas import CarReport, TelemetryCreate, TelemetryRead
 from app.models import TelemetryData
+from app.schemas import CarReport, TelemetryCreate, TelemetryRead
 
 router = APIRouter(prefix="/api/v1", tags=["telemetry"])
 
