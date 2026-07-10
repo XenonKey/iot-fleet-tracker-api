@@ -13,7 +13,6 @@ router = APIRouter(prefix="/api/v1", tags=["telemetry"])
 
 @router.post("/telemetry", response_model=TelemetryRead, status_code=201)
 async def ingest_telemetry(payload: TelemetryCreate, db: AsyncSession = Depends(get_db)) -> TelemetryData:
-
     record = await crud.create_telemetry(db, payload)
     return record
 
@@ -25,7 +24,6 @@ async def get_car_report(
     end: datetime = Query(..., description="End of the time range (ISO 8601)"),
     db: AsyncSession = Depends(get_db),
 ) -> CarReport:
-
     if start >= end:
         raise HTTPException(status_code=400, detail="`start` must be before `end`")
 

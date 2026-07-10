@@ -6,7 +6,6 @@ from app.schemas import CarReport, FuelDropEvent
 
 
 def build_car_report(car_id: str, start: datetime, end: datetime, records: list[TelemetryData]) -> CarReport:
-
     speeds = [record.speed for record in records]
     fuel_drop_events = _detect_fuel_drops(records)
 
@@ -23,7 +22,6 @@ def build_car_report(car_id: str, start: datetime, end: datetime, records: list[
 
 
 def _detect_fuel_drops(records: list[TelemetryData]) -> list[FuelDropEvent]:
-
     events: list[FuelDropEvent] = []
 
     for previous, current in zip(records, records[1:]):

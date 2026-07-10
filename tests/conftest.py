@@ -15,7 +15,6 @@ TEST_DATABASE_URL = os.environ.get(
 
 @pytest_asyncio.fixture
 async def db_session():
-
     engine = create_async_engine(TEST_DATABASE_URL)
 
     async with engine.begin() as conn:
@@ -31,7 +30,6 @@ async def db_session():
 
 @pytest_asyncio.fixture
 async def client(db_session):
-
     async def override_get_db():
         yield db_session
 

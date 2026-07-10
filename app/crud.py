@@ -23,7 +23,6 @@ async def create_telemetry(db: AsyncSession, payload: TelemetryCreate) -> Teleme
 
 
 async def get_telemetry_in_range(db: AsyncSession, car_id: str, start: datetime, end: datetime) -> list[TelemetryData]:
-
     stmt = (
         select(TelemetryData)
         .where(
