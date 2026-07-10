@@ -2,17 +2,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app import models  # noqa: F401  (import registers TelemetryData with Base.metadata)
-from app.database import Base, engine
+from app.database import engine
 from app.routers.telemetry import router as telemetry_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # In prod should be replaced by Alembic migrations.
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
+    # Schema is managed by Alembic -- run `uv run alembic upgrade head`
+    # before starting the app (see README).
     yield
 
     await engine.dispose()
