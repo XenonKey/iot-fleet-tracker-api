@@ -58,7 +58,7 @@ def test_single_reading_produces_no_events():
 def test_two_separate_drops_produce_two_events():
     records = [
         make_record(0, 90.0),
-        make_record(5, 75.0),   # drop 1
+        make_record(5, 75.0),  # drop 1
         make_record(10, 74.0),  # normal
         make_record(15, 60.0),  # drop 2
     ]
