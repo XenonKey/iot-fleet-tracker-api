@@ -7,7 +7,7 @@ from app.models import TelemetryData
 from app.schemas import TelemetryCreate
 
 
-async def create_telemetry(db: AsyncSession, payload: TelemetryCreate) -> TelemetryData:
+async def create_telemetry(session: AsyncSession, payload: TelemetryCreate) -> TelemetryData:
     record = TelemetryData(
         car_id=payload.car_id,
         latitude=payload.latitude,
@@ -16,13 +16,13 @@ async def create_telemetry(db: AsyncSession, payload: TelemetryCreate) -> Teleme
         fuel_level=payload.fuel_level,
         timestamp=payload.timestamp or datetime.now(timezone.utc),
     )
-    db.add(record)
-    await db.commit()
-    await db.refresh(record)
+    session.add(record)
+    await session.commit()
+    await session.refresh(record)
     return record
 
 
-async def get_telemetry_in_range(db: AsyncSession, car_id: str, start: datetime, end: datetime) -> list[TelemetryData]:
+async def get_telemetry_in_range(session: AsyncSession, car_id: str, start: datetime, end: datetime) -> list[TelemetryData]:
     stmt = (
         select(TelemetryData)
         .where(
@@ -32,5 +32,5 @@ async def get_telemetry_in_range(db: AsyncSession, car_id: str, start: datetime,
         )
         .order_by(TelemetryData.timestamp.asc())
     )
-    result = await db.execute(stmt)
+    result = await session.execute(stmt)
     return list(result.scalars().all())
