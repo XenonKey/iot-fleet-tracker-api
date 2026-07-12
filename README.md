@@ -22,7 +22,7 @@ ORM, async DB driver, and an async load-testing client.
 ```
 IoT_Fleet_Tracker_API/
 ├── app/
-│   ├── main.py               # FastAPI app + startup (creates DB tables)
+│   ├── main.py               # FastAPI app + startup
 │   ├── config.py             # Settings (env vars / .env)
 │   ├── database.py           # Async engine/session setup
 │   ├── models.py             # SQLAlchemy ORM model: TelemetryData
@@ -31,9 +31,17 @@ IoT_Fleet_Tracker_API/
 │   ├── analytics.py          # Average speed + fuel-theft detection logic
 │   └── routers/
 │       └── telemetry.py      # POST /telemetry, GET /report/{car_id}
+├── migrations/
+│   └── ...
+├── alembic.ini
 ├── simulator/
 │   └── simulate_vehicles.py  # Simulates 10 vehicles sending data concurrently
 ├── Dockerfile
+├── tests/
+│   ├──conftest.py
+│   ├── config.py  
+│   ├── test_analytics.py
+│   └── test_api.py
 ├── docker-compose.yml
 ├── requirements.txt
 └── .env.example
